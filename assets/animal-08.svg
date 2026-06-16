@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+  <defs>
+    <radialGradient id="g" cx="30%" cy="20%" r="80%"><stop offset="0" stop-color="#f29f59"/><stop offset="0.55" stop-color="#1b1008"/><stop offset="1" stop-color="#020402"/></radialGradient>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .18"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="900" height="1100" fill="url(#g)"/>
+  <circle cx="720" cy="180" r="220" fill="#f6f3e9" opacity=".14"/>
+  <circle cx="120" cy="920" r="280" fill="#f29f59" opacity=".12"/>
+  <path d="M80 780 C240 600 390 730 520 510 S760 320 840 455" fill="none" stroke="#f6f3e9" stroke-opacity=".25" stroke-width="8" stroke-linecap="round"/>
+  <g opacity=".22" stroke="#f6f3e9" stroke-width="2" fill="none">
+    <circle cx="450" cy="520" r="255"/><circle cx="450" cy="520" r="170"/><circle cx="450" cy="520" r="92"/>
+  </g>
+  <text x="450" y="535" text-anchor="middle" dominant-baseline="middle" font-size="250">🦊</text>
+  <text x="64" y="92" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#f6f3e9" letter-spacing="5">WILD ANIMAL</text>
+  <text x="64" y="1010" font-family="Inter, Arial, sans-serif" font-size="84" font-weight="900" fill="#f6f3e9" letter-spacing="-4">Fox</text>
+  <rect width="900" height="1100" filter="url(#noise)" opacity=".45"/>
+</svg>

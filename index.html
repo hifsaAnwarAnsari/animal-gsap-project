@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Animal World — Wildlife Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070b08; --bg2:#10180f; --panel:#0f1710; --paper:#e9e1cf; --paper2:#f6f0df;
+      --lime:#bddf7a; --mint:#d9ffd2; --orange:#f29f59; --muted:#9eaa99;
+      --line:rgba(233,225,207,.18); --dark-line:rgba(8,12,9,.12); --card:rgba(255,255,255,.07); --radius:30px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--paper);overflow-x:hidden}
+    a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:120;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
+    .progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--lime),var(--orange));z-index:160}
+    .cursor-dot{position:fixed;width:13px;height:13px;border-radius:50%;background:var(--lime);pointer-events:none;z-index:150;mix-blend-mode:difference}
+    .nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:90;width:min(1240px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:999px;background:rgba(7,11,8,.58);backdrop-filter:blur(18px);padding:10px 14px 10px 18px;box-shadow:0 18px 60px rgba(0,0,0,.22)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.04em;white-space:nowrap}.paw{width:34px;height:34px;border-radius:50%;background:var(--paper);color:#0b120c;display:grid;place-items:center}.nav-links{display:flex;gap:16px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:rgba(233,225,207,.72)}.nav a:hover{color:var(--lime)}.nav-cta{background:var(--paper);color:#10140e;padding:11px 16px;border-radius:999px;font-size:13px;font-weight:900;white-space:nowrap}
+    .section{position:relative;padding:112px 20px}.container{width:min(1160px,100%);margin:auto}.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;color:var(--lime);background:rgba(255,255,255,.045)}.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(189,223,122,.14)}.section-title{font-size:clamp(42px,7vw,104px);line-height:.88;letter-spacing:-.085em;text-transform:uppercase}.section-copy{max-width:760px;margin-top:22px;color:#c9d1c3;font-size:clamp(16px,1.8vw,20px);line-height:1.7}.reveal{opacity:0;transform:translateY(44px)}
+
+    .hero{height:430vh;position:relative}.hero-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 18% 18%,rgba(189,223,122,.18),transparent 25%),radial-gradient(circle at 82% 84%,rgba(242,159,89,.16),transparent 28%),linear-gradient(135deg,#061008,#11170d)}
+    .orbit-word{position:absolute;font-size:clamp(100px,20vw,265px);font-weight:900;letter-spacing:-.13em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(233,225,207,.13);white-space:nowrap;z-index:1}.hero-inner{position:relative;z-index:2;width:min(1180px,calc(100% - 34px));display:grid;grid-template-columns:1fr 1.08fr;gap:48px;align-items:center}.hero-copy{z-index:4}.hero h1{font-size:clamp(58px,9vw,126px);line-height:.82;letter-spacing:-.09em;text-transform:uppercase;margin:22px 0 18px}.highlight{color:transparent;-webkit-text-stroke:1.5px var(--lime)}.lead{max-width:560px;color:#c8d0c3;font-size:clamp(16px,1.8vw,21px);line-height:1.68}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:14px 20px;background:rgba(255,255,255,.06);color:var(--paper);font-weight:900;cursor:pointer}.btn.primary{background:var(--paper);color:#111}.btn.dark{background:#11190f;color:var(--paper)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:580px;margin-top:40px}.stat{border:1px solid var(--line);background:rgba(255,255,255,.06);backdrop-filter:blur(14px);border-radius:22px;padding:17px}.stat strong{display:block;font-size:30px;letter-spacing:-.05em;color:var(--lime)}.stat span{font-size:13px;color:var(--muted);font-weight:800}
+    .collage-wrap{position:relative;height:min(82vmin,670px);display:grid;place-items:center}.orbit-ring{position:absolute;width:86%;aspect-ratio:1;border:1px dashed rgba(233,225,207,.22);border-radius:50%}.collage{position:relative;width:min(78vmin,620px);height:min(78vmin,620px);display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);gap:10px;will-change:transform;transform:scale(.78) rotate(-16deg)}.tile{position:relative;overflow:hidden;border-radius:clamp(14px,2vw,28px);background:#182016;border:1px solid rgba(255,255,255,.18);box-shadow:0 22px 64px rgba(0,0,0,.32)}.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.22));z-index:2}.tile-media{position:absolute;left:50%;top:50%;width:158%;height:158%;object-fit:cover;transform:translate(-50%,-50%) rotate(16deg) scale(.86);filter:saturate(.92) contrast(1.04);will-change:transform}.tile.big{grid-column:4/7;grid-row:4/7}.tile.t1{grid-column:2/4;grid-row:2/5}.tile.t2{grid-column:4/6;grid-row:1/4}.tile.t3{grid-column:6/9;grid-row:2/4}.tile.t4{grid-column:7/10;grid-row:4/6}.tile.t5{grid-column:7/9;grid-row:6/8}.tile.t6{grid-column:5/7;grid-row:7/9}.tile.t7{grid-column:3/5;grid-row:7/10}.tile.t8{grid-column:1/4;grid-row:5/7}.tile.t9{grid-column:3/5;grid-row:5/7}.floating-label{position:absolute;right:0;bottom:8%;background:var(--paper);color:#10140e;padding:14px 18px;border-radius:18px;font-weight:900;box-shadow:0 20px 60px rgba(0,0,0,.22)}.parallax-badge{position:absolute;z-index:5;background:rgba(7,11,8,.62);backdrop-filter:blur(13px);border:1px solid var(--line);border-radius:999px;padding:12px 16px;font-size:14px;font-weight:900;color:var(--paper);will-change:transform}.badge-1{left:0;top:18%}.badge-2{right:4%;top:26%}.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);z-index:4}
+
+    .wild-brief{background:var(--paper);color:#12170f;overflow:hidden}.wild-brief .eyebrow,.field-guide .eyebrow,.species-head .eyebrow,.migration-map .eyebrow{color:#3f531d;border-color:rgba(18,23,15,.16);background:rgba(255,255,255,.45)}.wild-brief .section-copy,.field-guide .section-copy,.migration-map .section-copy{color:#52604c}.brief-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}.feature{background:rgba(255,255,255,.52);border:1px solid rgba(18,23,15,.12);border-radius:var(--radius);padding:27px;min-height:245px;position:relative;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.08)}.feature::before{content:"";position:absolute;right:-55px;top:-55px;width:145px;height:145px;border-radius:50%;background:rgba(189,223,122,.35)}.feature .icon{font-size:42px;margin-bottom:26px}.feature h3{font-size:25px;letter-spacing:-.05em;margin-bottom:10px}.feature p{color:#586450;line-height:1.65}.brief-stack{position:relative;height:560px}.stack-card{position:absolute;border-radius:34px;overflow:hidden;border:1px solid rgba(0,0,0,.12);box-shadow:0 28px 70px rgba(0,0,0,.22);background:#111;will-change:transform}.stack-card img{width:100%;height:100%;object-fit:cover}.stack-card:nth-child(1){width:58%;height:62%;left:2%;top:4%}.stack-card:nth-child(2){width:56%;height:54%;right:0;top:27%}.stack-card:nth-child(3){width:42%;height:38%;left:24%;bottom:2%}.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.tag{display:inline-flex;border:1px solid rgba(18,23,15,.16);border-radius:999px;padding:9px 13px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:900;color:#40531e;background:rgba(255,255,255,.36)}
+
+    .habitats{height:360vh;background:#07100b}.hab-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}.hab-bg{position:absolute;inset:-10%;background:linear-gradient(120deg,#0b2b1a,#07100b 45%,#1c190b);transform:scale(1.12)}.hab-layer{position:absolute;border-radius:50%;filter:blur(16px);opacity:.25}.l1{width:38vw;height:38vw;background:var(--lime);left:-10vw;top:16vh}.l2{width:28vw;height:28vw;background:#48b579;right:4vw;bottom:8vh}.l3{width:22vw;height:22vw;background:var(--orange);left:45vw;top:2vh}.hab-content{position:relative;z-index:2;width:min(860px,92vw);padding-left:7vw}.hab-content h2{font-size:clamp(54px,10vw,132px);line-height:.84;letter-spacing:-.09em;text-transform:uppercase;margin:24px 0}.hab-content p{max-width:640px;color:#ccd6c1;font-size:20px;line-height:1.65}.hab-icons{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:16px;margin-top:40px;width:min(780px,86vw)}.hab-icon{border:1px solid var(--line);border-radius:26px;padding:18px;background:rgba(255,255,255,.06);backdrop-filter:blur(12px)}.hab-icon b{font-size:40px;display:block}.hab-icon span{font-size:13px;color:#bbc6b5;line-height:1.45}
+
+    .eco-section{background:var(--bg)}.ecosystem{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.eco-orbit{position:relative;height:570px;border-radius:42px;background:linear-gradient(135deg,#203423,#0f1a11);overflow:hidden;box-shadow:0 28px 86px rgba(0,0,0,.26);border:1px solid var(--line)}.eco-center{position:absolute;left:50%;top:50%;width:170px;height:170px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:var(--paper);font-size:64px;box-shadow:0 20px 80px rgba(0,0,0,.25)}.eco-ring{position:absolute;left:50%;top:50%;width:72%;aspect-ratio:1;border:1px dashed rgba(233,225,207,.24);border-radius:50%;transform:translate(-50%,-50%)}.animal-node{position:absolute;width:150px;height:150px;border-radius:34px;overflow:hidden;border:1px solid rgba(255,255,255,.28);box-shadow:0 20px 60px rgba(0,0,0,.3);will-change:transform}.animal-node img{width:100%;height:100%;object-fit:cover}.node-a{left:8%;top:12%}.node-b{right:8%;top:16%}.node-c{left:10%;bottom:12%}.node-d{right:11%;bottom:10%}.eco-copy{border:1px solid var(--line);border-radius:34px;background:rgba(255,255,255,.06);padding:34px;box-shadow:0 20px 70px rgba(0,0,0,.16)}.eco-copy h3{font-size:34px;letter-spacing:-.05em;margin-bottom:12px}.eco-copy p,.eco-copy li{color:#c9d1c3;line-height:1.72}.eco-copy ul{margin-top:20px;padding-left:20px}
+
+    .field-guide{background:var(--paper);color:#11170f}.field-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:26px;margin-top:42px}.field-card{border:1px solid rgba(17,23,15,.12);border-radius:32px;background:rgba(255,255,255,.5);padding:26px;box-shadow:0 18px 60px rgba(0,0,0,.08)}.field-card.large{min-height:460px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#10180f,#223424);color:var(--paper)}.field-card h3{font-size:32px;letter-spacing:-.05em}.field-card p{color:#55624e;line-height:1.68;margin-top:12px}.field-card.large p{color:#cbd5c3}.field-list{display:grid;gap:13px}.field-item{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;padding:14px;border:1px solid rgba(17,23,15,.12);border-radius:20px;background:#fbf4e2}.field-item b{font-size:34px}.field-item span{font-weight:900}.field-item small{display:block;color:#5d6a57;margin-top:4px;line-height:1.35}.signal{height:12px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:22px}.signal i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--lime),var(--orange));border-radius:999px}
+
+    .tracking-lab{background:linear-gradient(180deg,#0d140e,#07100b);color:var(--paper);overflow:hidden}.tracking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:stretch;margin-top:44px}.radar-card,.track-panel{border:1px solid rgba(246,243,233,.18);background:rgba(255,255,255,.06);border-radius:34px;box-shadow:0 24px 70px rgba(0,0,0,.22);overflow:hidden}.radar-card{position:relative;min-height:520px;display:grid;place-items:center;background:radial-gradient(circle at center,rgba(189,223,122,.18),transparent 34%),#0c160e}.radar-ring{position:absolute;border:1px solid rgba(217,255,210,.24);border-radius:50%;aspect-ratio:1;will-change:transform}.radar-ring.r1{width:72%}.radar-ring.r2{width:52%}.radar-ring.r3{width:32%}.radar-sweep{position:absolute;width:36%;height:2px;background:linear-gradient(90deg,transparent,var(--lime),transparent);transform-origin:left center;left:50%;top:50%;will-change:transform}.track-dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 8px rgba(242,159,89,.16)}.track-dot.d1{left:26%;top:28%}.track-dot.d2{right:24%;top:38%}.track-dot.d3{left:42%;bottom:24%}.track-dot.d4{right:36%;bottom:18%}.radar-center{position:relative;z-index:2;width:120px;height:120px;border-radius:34px;background:var(--paper);color:#10140e;display:grid;place-items:center;font-size:50px;font-weight:900}.track-panel{padding:28px;display:grid;gap:16px}.track-row{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;border:1px solid rgba(246,243,233,.14);border-radius:24px;padding:16px;background:rgba(255,255,255,.045);will-change:transform}.track-row img{width:64px;height:64px;object-fit:cover;border-radius:18px}.track-row h3{font-size:22px;letter-spacing:-.04em}.track-row p{color:rgba(246,243,233,.68);font-size:14px;line-height:1.45;margin-top:4px}.track-row strong{color:var(--lime);font-size:13px}
+
+    .trail-section{height:100vh;position:relative;display:grid;place-items:center;overflow:hidden;background:#090909;color:var(--paper)}.trail-title{text-align:center;z-index:3}.trail-title h2{font-size:clamp(58px,12vw,164px);line-height:.8;letter-spacing:-.095em;text-transform:uppercase}.trail-title p{max-width:620px;margin:24px auto 0;color:#bfc7ba;line-height:1.65}.trail-img{position:fixed;top:0;left:0;width:190px;height:250px;object-fit:cover;border-radius:22px;opacity:0;pointer-events:none;z-index:2;box-shadow:0 22px 70px rgba(0,0,0,.38)}
+
+    .species{height:360vh;background:var(--paper);color:#10140e}.species-pin{height:100vh;position:sticky;top:0;display:flex;align-items:center;overflow:hidden}.species-head{position:absolute;left:6vw;top:10vh;z-index:4}.track{display:flex;gap:26px;padding-left:42vw;will-change:transform}.species-card{width:390px;min-width:390px;height:560px;border-radius:32px;overflow:hidden;background:#10140e;color:var(--paper);position:relative;box-shadow:0 28px 70px rgba(0,0,0,.18)}.species-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.04)}.species-card .overlay{position:absolute;inset:auto 0 0;padding:28px;background:linear-gradient(transparent,rgba(0,0,0,.86))}.species-card h3{font-size:34px;margin-bottom:8px;letter-spacing:-.04em}.species-card p{color:#d7d8d0;line-height:1.45}
+
+    .migration-map{background:var(--paper);color:#10140e;overflow:hidden}.map-wrap{margin-top:44px;position:relative;min-height:620px;border-radius:42px;background:linear-gradient(135deg,#f8f1df,#e8dfca);border:1px solid rgba(16,20,14,.12);box-shadow:0 22px 70px rgba(20,32,22,.10);overflow:hidden}.map-line{position:absolute;left:8%;top:18%;width:84%;height:64%;border:2px dashed rgba(37,63,39,.26);border-radius:50%;transform:rotate(-8deg)}.map-animal{position:absolute;width:170px;border-radius:30px;overflow:hidden;box-shadow:0 24px 65px rgba(20,32,22,.18);border:1px solid rgba(20,32,22,.14);will-change:transform}.map-animal img{width:100%;height:150px;object-fit:cover}.map-animal div{background:#fffaf0;padding:16px}.map-animal h3{font-size:20px;letter-spacing:-.04em}.map-animal p{font-size:13px;color:#66725d;line-height:1.45;margin-top:6px}.map-a{left:8%;top:14%}.map-b{right:10%;top:20%}.map-c{left:31%;bottom:10%}.map-d{right:25%;bottom:17%}.map-copy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,86%);text-align:center}.map-copy h3{font-size:clamp(34px,5vw,62px);line-height:.9;letter-spacing:-.07em;text-transform:uppercase}.map-copy p{color:#66725d;line-height:1.65;margin-top:18px}
+
+    .rescue-section{background:#0d140e;color:var(--paper)}.rescue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}.rescue-card{position:relative;min-height:390px;border-radius:34px;overflow:hidden;border:1px solid rgba(246,243,233,.18);background:#111;box-shadow:0 26px 70px rgba(0,0,0,.24);will-change:transform}.rescue-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.05);transition:transform .6s ease}.rescue-card:hover img{transform:scale(1.08)}.rescue-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.86))}.rescue-card .rescue-text{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px}.rescue-card h3{font-size:30px;letter-spacing:-.05em}.rescue-card p{color:rgba(246,243,233,.74);line-height:1.55;margin-top:10px}.rescue-pill{display:inline-flex;margin-bottom:12px;border:1px solid rgba(246,243,233,.28);border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900;color:var(--lime);text-transform:uppercase;letter-spacing:.08em}
+
+    .case-study{background:#0d140e}.case-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;align-items:stretch}.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.impact{padding:20px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid var(--line)}.impact strong{font-size:32px;display:block;color:var(--lime);letter-spacing:-.05em}.impact span{font-size:13px;color:#bac4b5;font-weight:800}.case-card{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:34px;padding:30px;box-shadow:0 20px 70px rgba(0,0,0,.18)}.case-card h3{font-size:30px;letter-spacing:-.05em;margin-bottom:18px}.case-card p{color:#c9d1c3;line-height:1.7;margin-top:12px}.case-card strong{color:var(--paper)}.skill-list{display:grid;gap:12px;margin-top:20px}.skill-list span{display:flex;justify-content:space-between;gap:15px;padding:13px 15px;background:rgba(233,225,207,.08);border-radius:16px;font-weight:900}.skill-list small{color:var(--lime);font-weight:900}.final{min-height:86vh;display:grid;place-items:center;text-align:center;padding:7vw;background:linear-gradient(180deg,#0d140e,#020402)}.final h2{font-size:clamp(58px,13vw,160px);line-height:.8;letter-spacing:-.1em;text-transform:uppercase}.final p{max-width:720px;margin:24px auto;color:#c8d0c3;line-height:1.7}.footer{padding:32px 20px;border-top:1px solid var(--line);color:var(--muted);font-weight:800}.footer-inner{width:min(1160px,100%);margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+    @media(max-width:1020px){.nav-links{display:none}.tracking-grid{grid-template-columns:1fr}}
+    @media(max-width:900px){.hero-inner,.brief-grid,.ecosystem,.field-grid,.case-grid{grid-template-columns:1fr}.collage-wrap{height:68vmin}.stats,.feature-grid,.impact-grid{grid-template-columns:1fr 1fr}.brief-stack{height:460px}.hab-icons{grid-template-columns:repeat(2,1fr)}.track{padding-left:20vw}.species-card{width:78vw;min-width:78vw;height:58vh}.cursor-dot{display:none}.rescue-grid{grid-template-columns:1fr}.map-wrap{min-height:760px}.map-copy{position:relative;left:auto;top:auto;transform:none;margin:220px auto 0}.map-animal{width:145px}.map-a{left:5%;top:6%}.map-b{right:5%;top:12%}.map-c{left:8%;bottom:12%}.map-d{right:8%;bottom:8%}}
+    @media(max-width:560px){.nav{top:10px}.hero h1{font-size:58px}.stats,.feature-grid,.impact-grid{grid-template-columns:1fr}.collage{width:92vmin;height:92vmin;gap:6px}.collage-wrap{height:92vmin;opacity:.78}.floating-label{display:none}.animal-node{width:118px;height:118px;border-radius:24px}.eco-orbit{height:430px}.trail-title{text-align:left;padding:0 22px}.species-head{top:7vh}.hab-content{padding:0 22px}.hab-icons{width:100%}.track-row{grid-template-columns:52px 1fr}.track-row strong{grid-column:2}.track-row img{width:52px;height:52px}.map-copy{margin-top:250px}.map-animal{width:132px}.rescue-card{min-height:330px}}
+  </style>
+</head>
+<body>
+  <div class="grain"></div><div class="progress"></div><div class="cursor-dot"></div>
+  <nav class="nav">
+    <a class="brand" href="#home"><span class="paw">🐾</span>Wild Animal World</a>
+    <div class="nav-links"><a href="#story">Story</a><a href="#habitats">Habitats</a><a href="#ecosystem">Ecosystem</a><a href="#field-guide">Field</a><a href="#tracking">Tracking</a><a href="#trail">Trail</a><a href="#species">Species</a><a href="#migration">Migration</a><a href="#rescue">Rescue</a><a href="#case-study">Case</a></div>
+    <a class="nav-cta" href="#migration">Explore</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-pin">
+        <div class="orbit-word">Wildlife</div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow"><i></i>Wild animal experience</div>
+            <h1>Wildlife in <span class="highlight">Motion</span></h1>
+            <p class="lead">A cinematic animal-themed website with a dark wildlife color palette, layered habitat depth, animal movement scenes and an interactive trail effect.</p>
+            <div class="hero-actions"><a class="btn primary" href="#habitats">Explore habitats</a><a class="btn" href="#trail">Try trail effect</a></div>
+            <div class="stats"><div class="stat"><strong class="count" data-target="9">0</strong><span>collage tiles</span></div><div class="stat"><strong class="count" data-target="360">0</strong><span>scroll rotation</span></div><div class="stat"><strong class="count" data-target="10">0</strong><span>wildlife sections</span></div></div>
+          </div>
+          <div class="collage-wrap" aria-label="rotating wildlife collage">
+            <div class="orbit-ring"></div>
+            <div class="collage">
+              <div class="tile big"><img class="tile-media" src="assets/01.jpg" alt="river habitat"></div>
+              <div class="tile t1"><img class="tile-media" src="assets/02.jpg" alt="night wildlife"></div>
+              <div class="tile t2"><img class="tile-media" src="assets/03.jpg" alt="sky habitat"></div>
+              <div class="tile t3"><img class="tile-media" src="assets/04.jpg" alt="coastal observation"></div>
+              <div class="tile t4"><img class="tile-media" src="assets/05.jpg" alt="forest corridor"></div>
+              <div class="tile t5"><img class="tile-media" src="assets/06.jpg" alt="field research"></div>
+              <div class="tile t6"><img class="tile-media" src="assets/07.jpg" alt="nocturnal light"></div>
+              <div class="tile t7"><img class="tile-media" src="assets/08.jpg" alt="ocean habitat"></div>
+              <div class="tile t8"><img class="tile-media" src="assets/10.jpg" alt="flight migration"></div>
+              <div class="tile t9"><img class="tile-media" src="assets/12.jpg" alt="tracking tools"></div>
+            </div>
+            <div class="floating-label">Wildlife collage</div>
+            <div class="parallax-badge badge-1" data-speed="-.18">🦅 Sky Path</div>
+            <div class="parallax-badge badge-2" data-speed=".14">🦊 Forest Trail</div>
+          </div>
+        </div>
+        <div class="scroll-hint">Scroll to explore</div>
+      </div>
+    </section>
+
+    <section id="story" class="section wild-brief">
+      <div class="container brief-grid">
+        <div>
+          <div class="eyebrow"><i></i>Wildlife awareness</div>
+          <h2 class="section-title reveal">Motion that feels like a field guide.</h2>
+          <p class="section-copy reveal">This section introduces the animal world with polished cards and wildlife-focused content before the habitat journey begins.</p>
+          <div class="feature-grid">
+            <article class="feature reveal"><div class="icon">🦁</div><h3>Behavior focus</h3><p>Each section describes animal movement, migration, tracking and habitat survival.</p></article>
+            <article class="feature reveal"><div class="icon">🐘</div><h3>Habitat story</h3><p>Layered visuals create a feeling of moving through forest, ocean, night and sky zones.</p></article>
+            <article class="feature reveal"><div class="icon">🦅</div><h3>Interactive discovery</h3><p>Trail images act like camera-trap snapshots and make exploration playful.</p></article>
+          </div>
+          <div class="tag-row reveal"><span class="tag">Forest</span><span class="tag">Ocean</span><span class="tag">Migration</span><span class="tag">Nocturnal</span><span class="tag">Conservation</span></div>
+        </div>
+        <div class="brief-stack">
+          <div class="stack-card parallax-card" data-speed="-70"><img src="assets/08.jpg" alt="ocean wildlife habitat"></div>
+          <div class="stack-card parallax-card" data-speed="60"><img src="assets/10.jpg" alt="sky migration"></div>
+          <div class="stack-card parallax-card" data-speed="-35"><img src="assets/01.jpg" alt="river wildlife observation"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="habitats" id="habitats">
+      <div class="hab-pin">
+        <div class="hab-bg"></div><div class="hab-layer l1"></div><div class="hab-layer l2"></div><div class="hab-layer l3"></div>
+        <div class="hab-content">
+          <div class="eyebrow"><i></i>Habitat timeline</div>
+          <h2>Every habitat has its rhythm.</h2>
+          <p>This scene stays in view while the background layers move at different speeds, creating a natural journey before the next wildlife section appears.</p>
+          <div class="hab-icons">
+            <div class="hab-icon"><b>🦁</b><span>Savanna predators and prey balance.</span></div>
+            <div class="hab-icon"><b>🐘</b><span>Migration routes and water memory.</span></div>
+            <div class="hab-icon"><b>🐋</b><span>Ocean movement and deep sound cues.</span></div>
+            <div class="hab-icon"><b>🦉</b><span>Nocturnal species and silent movement.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem" class="section eco-section">
+      <div class="container ecosystem">
+        <div class="eco-orbit reveal"><div class="eco-ring"></div><div class="eco-center">🌿</div><div class="animal-node node-a"><img src="assets/02.jpg" alt="night species"></div><div class="animal-node node-b"><img src="assets/10.jpg" alt="sky migrator"></div><div class="animal-node node-c"><img src="assets/08.jpg" alt="ocean species"></div><div class="animal-node node-d"><img src="assets/05.jpg" alt="forest corridor"></div></div>
+        <div class="eco-copy reveal">
+          <div class="eyebrow"><i></i>Ecosystem circle</div>
+          <h2 class="section-title">Animals connect the system.</h2>
+          <p>Four wildlife cards move around a nature core to represent the balance between animals, plants and protected habitats.</p>
+          <ul><li>Wildlife depends on connected spaces.</li><li>Each habitat supports feeding, shelter and movement.</li><li>Best for zoo, safari, rescue center or nature awareness websites.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section field-guide" id="field-guide">
+      <div class="container">
+        <div class="eyebrow"><i></i>Animal field guide</div>
+        <h2 class="section-title reveal">Wildlife observation signals.</h2>
+        <p class="section-copy reveal">A non-duplicate content block showing animal tracking signals, movement patterns and field observations.</p>
+        <div class="field-grid">
+          <article class="field-card large reveal">
+            <div><h3>Live movement signal</h3><p>Use this card to show GPS collars, migration maps, camera traps or animal monitoring data in a wildlife project.</p></div>
+            <div><div class="signal"><i></i></div><p>Signal strength increases as this section enters view.</p></div>
+          </article>
+          <div class="field-list">
+            <article class="field-item reveal"><b>🐾</b><div><span>Track pattern</span><small>Footprint paths, resting zones and safe movement corridors.</small></div></article>
+            <article class="field-item reveal"><b>🛰️</b><div><span>Migration route</span><small>Seasonal travel behavior from water, weather and food sources.</small></div></article>
+            <article class="field-item reveal"><b>🌙</b><div><span>Nocturnal activity</span><small>Night movement data for owls, foxes and forest species.</small></div></article>
+            <article class="field-item reveal"><b>🌊</b><div><span>Ocean current</span><small>Marine animals follow temperature, sound and current changes.</small></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracking" class="section tracking-lab">
+      <div class="container">
+        <div class="eyebrow"><i></i>Wildlife tracking dashboard</div>
+        <h2 class="section-title reveal">Live movement patterns.</h2>
+        <p class="section-copy reveal">A field research dashboard with radar dots and animal movement rows, made for conservation and tracking stories.</p>
+        <div class="tracking-grid">
+          <div class="radar-card reveal">
+            <div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div>
+            <div class="radar-sweep"></div>
+            <span class="track-dot d1"></span><span class="track-dot d2"></span><span class="track-dot d3"></span><span class="track-dot d4"></span>
+            <div class="radar-center">🐾</div>
+          </div>
+          <div class="track-panel reveal">
+            <article class="track-row"><img src="assets/01.jpg" alt="River zone"><div><h3>River Zone</h3><p>Tracks near water routes and feeding points.</p></div><strong>Active</strong></article>
+            <article class="track-row"><img src="assets/05.jpg" alt="Forest corridor"><div><h3>Forest Corridor</h3><p>Nocturnal movement between shelter areas.</p></div><strong>48%</strong></article>
+            <article class="track-row"><img src="assets/08.jpg" alt="Ocean route"><div><h3>Ocean Route</h3><p>Migration path influenced by currents.</p></div><strong>Stable</strong></article>
+            <article class="track-row"><img src="assets/10.jpg" alt="Sky route"><div><h3>Sky Route</h3><p>Flight patterns and seasonal direction changes.</p></div><strong>North</strong></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trail-section" id="trail">
+      <img class="trail-img" src="assets/01.jpg" alt="trail image"><img class="trail-img" src="assets/02.jpg" alt="trail image"><img class="trail-img" src="assets/03.jpg" alt="trail image"><img class="trail-img" src="assets/04.jpg" alt="trail image"><img class="trail-img" src="assets/05.jpg" alt="trail image"><img class="trail-img" src="assets/06.jpg" alt="trail image"><img class="trail-img" src="assets/07.jpg" alt="trail image"><img class="trail-img" src="assets/08.jpg" alt="trail image"><img class="trail-img" src="assets/09.jpg" alt="trail image"><img class="trail-img" src="assets/10.jpg" alt="trail image"><img class="trail-img" src="assets/11.jpg" alt="trail image"><img class="trail-img" src="assets/12.jpg" alt="trail image">
+      <div class="trail-title"><div class="eyebrow"><i></i>Interactive animal tracking effect</div><h2>Move like tracks.</h2><p>Move your mouse here. Images appear like field-camera snapshots following a wildlife trail.</p></div>
+    </section>
+
+    <section class="species" id="species">
+      <div class="species-pin">
+        <div class="species-head"><div class="eyebrow"><i></i>Horizontal wildlife gallery</div><h2 class="section-title">Species<br>stories</h2></div>
+        <div class="track">
+          <article class="species-card"><img src="assets/01.jpg" alt="river habitat"><div class="overlay"><h3>River Guardians</h3><p>Freshwater species depend on calm breeding pockets and protected river edges.</p></div></article>
+          <article class="species-card"><img src="assets/10.jpg" alt="flight migration"><div class="overlay"><h3>Sky Migrators</h3><p>Birds and gliding species connect distant landscapes through seasonal movement.</p></div></article>
+          <article class="species-card"><img src="assets/08.jpg" alt="ocean habitat"><div class="overlay"><h3>Ocean Travelers</h3><p>Marine life follows currents, temperature shifts and underwater sound cues.</p></div></article>
+          <article class="species-card"><img src="assets/05.jpg" alt="night corridor"><div class="overlay"><h3>Nocturnal Corridors</h3><p>Night-active animals need dark, connected spaces to move safely.</p></div></article>
+          <article class="species-card"><img src="assets/07.jpg" alt="light ecosystem"><div class="overlay"><h3>Light & Shadow</h3><p>Lighting, shadows and shelter shape how animals feed, hide and communicate.</p></div></article>
+          <article class="species-card"><img src="assets/12.jpg" alt="field tools"><div class="overlay"><h3>Field Notes</h3><p>Researchers observe tracks, routes and habitat clues to protect wildlife movement.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="migration" class="section migration-map">
+      <div class="container">
+        <div class="eyebrow"><i></i>Migration route map</div>
+        <h2 class="section-title reveal">Journeys across land, sky and water.</h2>
+        <p class="section-copy reveal">Animal cards float across a map-like layout to show seasonal travel, feeding paths and protected habitat routes.</p>
+        <div class="map-wrap reveal">
+          <div class="map-line"></div>
+          <article class="map-animal map-a"><img src="assets/10.jpg" alt="Sky migrator"><div><h3>Sky Migrator</h3><p>Seasonal direction shifts.</p></div></article>
+          <article class="map-animal map-b"><img src="assets/08.jpg" alt="Ocean traveler"><div><h3>Ocean Traveler</h3><p>Routes shaped by currents.</p></div></article>
+          <article class="map-animal map-c"><img src="assets/05.jpg" alt="Forest walker"><div><h3>Forest Walker</h3><p>Uses protected corridors.</p></div></article>
+          <article class="map-animal map-d"><img src="assets/01.jpg" alt="River guardian"><div><h3>River Guardian</h3><p>Follows freshwater edges.</p></div></article>
+          <div class="map-copy"><h3>Connected habitats keep wildlife moving.</h3><p>Use this section for conservation storytelling, safari maps or animal awareness campaigns.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rescue" class="section rescue-section">
+      <div class="container">
+        <div class="eyebrow"><i></i>Animal rescue focus</div>
+        <h2 class="section-title reveal">Protect, rescue and release.</h2>
+        <p class="section-copy reveal">A unique section for animal rescue and wildlife care content. It adds purpose to the website and keeps everything focused on animals.</p>
+        <div class="rescue-grid">
+          <article class="rescue-card reveal"><img src="assets/06.jpg" alt="Rescue operation"><div class="rescue-text"><span class="rescue-pill">Rescue</span><h3>Field Response</h3><p>Rapid support for injured or displaced wildlife.</p></div></article>
+          <article class="rescue-card reveal"><img src="assets/12.jpg" alt="Research tools"><div class="rescue-text"><span class="rescue-pill">Research</span><h3>Tracking Tools</h3><p>Data collection helps teams understand animal movement.</p></div></article>
+          <article class="rescue-card reveal"><img src="assets/04.jpg" alt="Release habitat"><div class="rescue-text"><span class="rescue-pill">Release</span><h3>Safe Habitat</h3><p>Healthy corridors help animals return to natural behavior.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-study" class="section case-study">
+      <div class="container case-grid">
+        <div>
+          <div class="eyebrow"><i></i>Animal portfolio section</div>
+          <h2 class="section-title reveal">Wildlife conservation case study.</h2>
+          <p class="section-copy reveal">This section is written as an animal conservation website project, not as a generic portfolio block.</p>
+          <div class="impact-grid reveal"><div class="impact"><strong>10</strong><span>wildlife sections</span></div><div class="impact"><strong>4</strong><span>journey scenes</span></div><div class="impact"><strong>12</strong><span>trail images</span></div><div class="impact"><strong>100%</strong><span>responsive</span></div></div>
+        </div>
+        <div class="case-card reveal">
+          <h3>Project: Wild Animal World — Conservation Website</h3>
+          <p><strong>Role:</strong> Front-End Developer</p>
+          <p><strong>Goal:</strong> Build an immersive animal awareness landing page for habitats, migration, rescue and conservation storytelling.</p>
+          <p><strong>Animal-focused features:</strong> Rotating wildlife collage, habitat timeline, ecosystem circle, animal trail, field guide, tracking dashboard, migration route map, rescue cards and species gallery.</p>
+          <p><strong>Summary:</strong> A complete wildlife conservation website that presents animals, habitats, migration and rescue stories through immersive visual sections.</p>
+          <div class="skill-list"><span>Animal habitat story <small>Detailed</small></span><span>Safari journey <small>Guided</small></span><span>Responsive wildlife layout <small>Strong</small></span><span>Animal trail visuals <small>Strong</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div><div class="eyebrow"><i></i>End scene</div><h2>Keep the wild moving.</h2><p>All previous sections are restored and merged with the new migration section: story, habitats, ecosystem, field guide, tracking, trail, species, migration, rescue and conservation case study.</p><div class="hero-actions" style="justify-content:center"><a class="btn primary" href="#home">Back to top ↑</a></div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>© 2026 Wild Animal World</span><span>Animal-focused wildlife website</span></div></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('.progress',{width:'100%',ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.25}});
+
+    const dot=document.querySelector('.cursor-dot'); let mx=innerWidth/2,my=innerHeight/2,dx=mx,dy=my;
+    window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+    gsap.ticker.add(()=>{dx+=(mx-dx)*.18;dy+=(my-dy)*.18;dot.style.transform=`translate(${dx-6}px,${dy-6}px)`});
+
+    gsap.from('.nav',{y:-80,opacity:0,duration:1,ease:'power3.out'});
+    gsap.from('.hero-copy > *',{y:34,opacity:0,duration:1,stagger:.12,ease:'power3.out'});
+    gsap.from('.tile',{scale:0,opacity:0,duration:1.1,stagger:.055,ease:'back.out(1.7)',delay:.25});
+    gsap.to('.orbit-ring',{rotate:360,duration:30,repeat:-1,ease:'none'});
+
+    const heroTL=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom bottom',scrub:1}});
+    heroTL.to('.collage',{rotation:344,scale:1.1,ease:'none'},0)
+      .to('.tile-media',{rotation:-344,scale:1.02,ease:'none'},0)
+      .to('.orbit-word',{xPercent:-18,ease:'none'},0)
+      .to('.hero-copy',{y:-90,opacity:.25,ease:'none'},.25)
+      .to('.floating-label',{y:-80,opacity:0,ease:'none'},.18)
+      .to('.parallax-badge',{y:(i,el)=>Number(el.dataset.speed)*-460,ease:'none'},0);
+
+    gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 82%'}}));
+    gsap.utils.toArray('.count').forEach(counter=>gsap.to(counter,{innerText:Number(counter.dataset.target),duration:1.6,snap:{innerText:1},ease:'power2.out',scrollTrigger:{trigger:counter,start:'top 90%',once:true}}));
+    gsap.utils.toArray('.parallax-card').forEach(card=>gsap.to(card,{y:Number(card.dataset.speed)||50,ease:'none',scrollTrigger:{trigger:'.wild-brief',start:'top bottom',end:'bottom top',scrub:1}}));
+
+    const habitatTL=gsap.timeline({scrollTrigger:{trigger:'.habitats',start:'top top',end:'bottom bottom',scrub:1}});
+    habitatTL.to('.hab-bg',{scale:1,xPercent:-8,ease:'none'},0)
+      .to('.l1',{x:'38vw',y:'18vh',ease:'none'},0)
+      .to('.l2',{x:'-34vw',y:'-14vh',ease:'none'},0)
+      .to('.l3',{x:'10vw',y:'42vh',ease:'none'},0)
+      .from('.hab-icon',{y:90,opacity:0,stagger:.08,ease:'power2.out'},.15);
+
+    const orbitTL=gsap.timeline({scrollTrigger:{trigger:'.eco-section',start:'top center',end:'bottom top',scrub:1}});
+    orbitTL.to('.eco-ring',{rotate:180,ease:'none'},0)
+      .to('.node-a',{x:70,y:210,rotate:10,ease:'none'},0)
+      .to('.node-b',{x:-90,y:180,rotate:-12,ease:'none'},0)
+      .to('.node-c',{x:90,y:-170,rotate:-10,ease:'none'},0)
+      .to('.node-d',{x:-70,y:-200,rotate:12,ease:'none'},0)
+      .to('.eco-center',{rotate:360,scale:1.08,ease:'none'},0);
+
+    gsap.to('.signal i',{width:'100%',duration:1.4,ease:'power3.out',scrollTrigger:{trigger:'.field-guide',start:'top 70%'}});
+    gsap.to('.radar-sweep',{rotation:360,transformOrigin:'left center',duration:3.2,repeat:-1,ease:'none'});
+    gsap.to('.radar-ring',{scale:1.08,opacity:.45,duration:1.8,repeat:-1,yoyo:true,stagger:.22,ease:'sine.inOut'});
+    gsap.to('.track-dot',{scale:1.25,opacity:.55,duration:1.1,repeat:-1,yoyo:true,stagger:.18,ease:'sine.inOut'});
+    gsap.utils.toArray('.track-row').forEach((row,i)=>{gsap.from(row,{scrollTrigger:{trigger:row,start:'top 86%'},x:i%2?60:-60,opacity:0,duration:.8,ease:'power3.out'});});
+
+    const trailImgs=gsap.utils.toArray('.trail-img'); let trailIndex=0,lastX=0,lastY=0;
+    function showTrail(x,y){const dist=Math.hypot(x-lastX,y-lastY); if(dist<82)return; const img=trailImgs[trailIndex]; trailIndex=(trailIndex+1)%trailImgs.length; lastX=x; lastY=y; gsap.killTweensOf(img); gsap.set(img,{x:x-95,y:y-125,opacity:1,scale:1,rotation:gsap.utils.random(-10,10),zIndex:trailIndex+2}); gsap.to(img,{x:x-70,y:y-150,scale:.22,opacity:0,duration:1.15,ease:'power3.out'});}
+    document.querySelector('.trail-section').addEventListener('mousemove',e=>showTrail(e.clientX,e.clientY));
+    document.querySelector('.trail-section').addEventListener('touchmove',e=>{const t=e.touches[0];showTrail(t.clientX,t.clientY)},{passive:true});
+
+    const track=document.querySelector('.track');
+    gsap.to(track,{x:()=>-(track.scrollWidth-window.innerWidth+window.innerWidth*.08),ease:'none',scrollTrigger:{trigger:'.species',start:'top top',end:'bottom bottom',scrub:1,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.species-card img').forEach(img=>gsap.to(img,{scale:1.12,xPercent:-6,ease:'none',scrollTrigger:{trigger:'.species',start:'top top',end:'bottom bottom',scrub:1}}));
+
+    gsap.to('.map-line',{rotation:8,scale:1.04,ease:'none',scrollTrigger:{trigger:'.migration-map',start:'top bottom',end:'bottom top',scrub:1}});
+    gsap.utils.toArray('.map-animal').forEach((card,i)=>{gsap.to(card,{y:i%2?70:-70,x:i%2?-35:35,rotate:i%2?-5:5,ease:'none',scrollTrigger:{trigger:'.migration-map',start:'top bottom',end:'bottom top',scrub:1}});});
+    gsap.utils.toArray('.rescue-card').forEach((card,i)=>{gsap.from(card,{scrollTrigger:{trigger:card,start:'top 82%'},y:70,opacity:0,rotate:i===1?0:(i?5:-5),duration:.9,ease:'power3.out'});});
+
+    document.querySelectorAll('.tile,.feature,.animal-node,.btn,.impact,.field-item,.species-card,.track-row,.rescue-card,.map-animal').forEach(el=>{
+      el.addEventListener('mouseenter',()=>gsap.to(el,{y:-8,scale:1.02,duration:.28,ease:'power2.out'}));
+      el.addEventListener('mouseleave',()=>gsap.to(el,{y:0,scale:1,duration:.28,ease:'power2.out'}));
+    });
+  </script>
+</body>
+</html>
